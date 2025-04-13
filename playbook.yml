@@ -1,0 +1,33 @@
+- name: Generate cloud-init config files for Raspberry Pi
+  hosts: localhost
+  vars_files:
+    - vars.yml
+
+  tasks:
+    - name: Check if mount point exists
+      stat:
+        path: "{{ mount_point }}"
+      register: mount_status
+
+    - name: Fail if mount point does not exist
+      fail:
+        msg: "Mount point '{{ mount_point }}' does not exist."
+      when: not mount_status.stat.exists
+
+    - name: Generate network-config
+      template:
+        src: templates/network-config.j2
+        dest: "{{ mount_point }}/network-config"
+        mode: "0644"
+
+    - name: Generate user-data
+      template:
+        src: templates/user-data.j2
+        dest: "{{ mount_point }}/user-data"
+        mode: "0644"
+
+    - name: Generate meta-data
+      template:
+        src: templates/meta-data.j2
+        dest: "{{ mount_point }}/meta-data"
+        mode: "0644"

@@ -1,0 +1,34 @@
+#cloud-config
+
+hostname: {{ hostname }}
+
+users:
+  - name: {{ admin_username }}
+    shell: /bin/bash
+    lock_passwd: false
+    passwd: "{{ admin_password }}"
+    groups: [sudo]
+    sudo: ["ALL=(ALL) NOPASSWD:ALL"]
+
+  - name: {{ login_username }}
+    shell: /bin/bash
+    lock_passwd: false
+    passwd: "{{ login_password }}"
+    ssh_authorized_keys:
+      - "{{ remote_host_pubkey }}"
+
+ssh_pwauth: false
+
+write_files:
+  - path: /etc/ssh/sshd_config.d/{{ admin_username }}_restrict.conf
+    content: |
+      Match User {{ admin_username }}
+        PasswordAuthentication no
+        PubkeyAuthentication no
+
+  - path: /etc/ssh/sshd_config.d/allow_users.conf
+    content: |
+      AllowUsers {{ login_username }}
+
+locale: ja_JP.UTF-8
+timezone: Asia/Tokyo

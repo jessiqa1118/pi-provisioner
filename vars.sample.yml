@@ -1,0 +1,33 @@
+# =====================================
+# Mount point for the Raspberry Pi boot partition
+# Example: /media/yourusername/boot, /Volumes/boot
+mount_point: /path/to/boot/mount
+
+# =====================================
+# Hostname (used in both user-data and meta-data)
+hostname: your-pi-hostname
+
+# =====================================
+# Network configuration (IPv4 / optional IPv6)
+host_ip: "192.168.x.x"          # Example: 192.168.1.234
+cidr_prefix: 24                 # Subnet prefix (e.g., 24 for 255.255.255.0)
+gateway_ip: "192.168.x.1"       # Default IPv4 gateway
+gateway6_ip: ""                 # IPv6 gateway (leave empty if unused)
+
+primary_dns_ip: "8.8.8.8"       # Primary DNS server
+secondary_dns_ip: ""            # Secondary DNS server (optional)
+
+# =====================================
+# Administrator account (typically not used for SSH login)
+admin_username: admin
+admin_password: "REPLACE_WITH_SHA512_HASH"
+
+# =====================================
+# Default login user (SSH enabled)
+login_username: youruser
+login_password: "REPLACE_WITH_SHA512_HASH"
+
+# =====================================
+# Replace with your actual SSH public key (single line or multiline with pipe `|`)
+remote_host_pubkey: |
+  ssh-rsa AAAAB3NzaC1yc2EAAAABIwAAAQE...your-key-here

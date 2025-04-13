@@ -1,0 +1,14 @@
+network:
+  version: 2
+  ethernets:
+    eth0:
+      dhcp4: false
+      dhcp6: false
+      addresses:
+        - {{ host_ip }}/{{ cidr_prefix }}
+      gateway4: {{ gateway_ip }}{% if gateway6_ip is defined and gateway6_ip %}
+      gateway6: {{ gateway6_ip }}{% endif %}
+      nameservers:
+        addresses:
+          - {{ primary_dns_ip }}{% if secondary_dns_ip is defined and secondary_dns_ip %}
+          - {{ secondary_dns_ip }}{% endif %}
